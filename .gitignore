@@ -1,0 +1,23 @@
+# Environments
+venv/
+env/
+.env
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Django
+db.sqlite3
+
+# Media
+weapon_detection_server/media/
+
+# Big Model files if you don't want to upload them
+# yolov8m.pt 
+
+# IDEs
+.vscode/
+.idea/

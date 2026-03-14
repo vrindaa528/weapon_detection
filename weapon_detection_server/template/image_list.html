@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Weapon Detection System</title>
+    <!-- Add Google Fonts for a more professional dashboard look -->
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            /* Use new high-tech fonts */
+            font-family: 'Rajdhani', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #050914; /* Much darker, stealthier background */
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(0, 212, 255, 0.04), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(123, 47, 247, 0.04), transparent 25%);
+            color: #e0e6ed;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Pulse Animation for System Status */
+        @keyframes pulse-ring {
+            0% { transform: scale(0.8); box-shadow: 0 0 0 0 rgba(0, 255, 136, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(0, 255, 136, 0); }
+            100% { transform: scale(0.8); box-shadow: 0 0 0 0 rgba(0, 255, 136, 0); }
+        }
+
+        .status-dot {
+            display: inline-block;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background-color: #00ff88;
+            margin-right: 8px;
+            animation: pulse-ring 2s infinite;
+            vertical-align: middle;
+        }
+
+        /* Header Section */
+        header {
+            background: rgba(10, 15, 30, 0.95);
+            padding: 25px 20px;
+            text-align: center;
+            border-bottom: 1px solid rgba(0, 212, 255, 0.3);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(12px);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 34px;
+            font-weight: 400;
+            color: #ffffff;
+            margin-bottom: 5px;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+        }
+
+        h1 span {
+            color: #00d4ff;
+        }
+
+        .header-subtitle {
+            color: #6a82a0;
+            font-size: 15px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        /* Stats Section */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+            padding: 0 15px;
+        }
+
+        .stat-box {
+            background: rgba(15, 22, 43, 0.7);
+            padding: 20px;
+            border-radius: 6px;
+            border: 1px solid rgba(0, 212, 255, 0.15);
+            border-left: 3px solid #00d4ff; /* Techy side border */
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .stat-box:hover {
+            border-color: rgba(0, 212, 255, 0.5);
+            border-left: 4px solid #00d4ff;
+            background: rgba(20, 30, 55, 0.8);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+        }
+
+        .stat-number {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 32px;
+            font-weight: 400;
+            color: #00d4ff;
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: #a0aebc;
+            margin-top: 8px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .stat-description {
+            font-size: 12px;
+            color: #5b6d8a;
+            margin-top: 6px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1300px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        /* Filter Section */
+        .filter-section {
+            background: linear-gradient(135deg, rgba(31, 31, 46, 0.6), rgba(22, 33, 62, 0.6));
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid rgba(0, 212, 255, 0.15);
+            margin-bottom: 30px;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .filter-input {
+            flex: 1;
+            min-width: 200px;
+            padding: 10px 15px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            border-radius: 6px;
+            color: #fff;
+            font-size: 13px;
+        }
+
+        .filter-input::placeholder {
+            color: #6a72a0;
+        }
+
+        .filter-input:focus {
+            outline: none;
+            border-color: #00d4ff;
+            box-shadow: 0 0 10px rgba(0, 212, 255, 0.2);
+        }
+
+        .filter-btn {
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #00d4ff, #7b2ff7);
+            border: none;
+            border-radius: 6px;
+            color: #fff;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 13px;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 212, 255, 0.3);
+        }
+
+        /* Gallery Grid */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 25px;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .image-card {
+            background: linear-gradient(135deg, rgba(15, 22, 43, 0.9) 0%, rgba(10, 15, 30, 0.9) 100%);  
+            border-radius: 6px;
+            overflow: hidden;
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+            position: relative;
+        }
+
+        .image-card:hover {
+            border-color: #00d4ff;
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+            transform: translateY(-5px);
+        }
+
+        .card-header {
+            padding: 12px 15px;
+            background: rgba(0, 0, 0, 0.5);
+            border-bottom: 1px solid rgba(0, 212, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: 'Share Tech Mono', monospace;
+        }
+
+        .weapon-badge {
+            background: linear-gradient(135deg, #ff3333, #ff6666);
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 0 10px rgba(255,51,51,0.5);
+        }
+
+        /* Weapon type specific colors */
+        .weapon-grenade {
+            background: linear-gradient(135deg, #ff9900, #ff5500);
+            box-shadow: 0 0 10px rgba(255, 153, 0, 0.4);
+        }
+
+        .weapon-knife {
+            background: linear-gradient(135deg, #d400ff, #9d00ff);
+            box-shadow: 0 0 10px rgba(212, 0, 255, 0.4);
+        }
+
+        .weapon-pistol {
+            background: linear-gradient(135deg, #ff3333, #cc0000);
+            box-shadow: 0 0 10px rgba(255, 51, 51, 0.4);
+        }
+
+        .weapon-rifle {
+            background: linear-gradient(135deg, #ff0055, #aa0033);
+            box-shadow: 0 0 10px rgba(255, 0, 85, 0.4);
+        }
+
+        .weapon-shotgun {
+            background: linear-gradient(135deg, #ff5500, #cc3300);
+            box-shadow: 0 0 10px rgba(255, 85, 0, 0.4);
+        }
+
+        .weapon-unknown {
+            background: linear-gradient(135deg, #6a72a0, #40486b);
+            box-shadow: 0 0 10px rgba(106, 114, 160, 0.4);
+        }
+
+        .detection-id {
+            color: #8a92ac;
+            font-size: 11px;
+        }
+
+        .image-container {
+            position: relative;
+            overflow: hidden;
+            height: 260px;
+            background: #000;
+        }
+
+        .image-container::after {
+            content: 'REC •';
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            color: #ff3333;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 14px;
+            font-weight: bold;
+            text-shadow: 0 0 5px rgba(255, 51, 51, 0.8);
+            animation: recPulse 1.5s infinite;
+            z-index: 10;
+        }
+
+        @keyframes recPulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.3; }
+            100% { opacity: 1; }
+        }
+
+        .image-container::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            background-size: 100% 2px, 3px 100%;
+            z-index: 5;
+            pointer-events: none;
+        }
+
+        .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .image-card:hover .image-container img {
+            transform: scale(1.08);
+        }
+
+        .image-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out;
+        }
+
+        .image-card:hover .image-overlay {
+            opacity: 1;
+        }
+
+        .zoom-icon {
+            font-size: 48px;
+            animation: pulse 2s infinite;
+        }
+
+        .image-info {
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(10px);
+        }
+
+        .info-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 12px;
+            font-size: 13px;
+        }
+
+        .info-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .info-label {
+            color: #8a92ac;
+            min-width: 65px;
+            font-weight: 700;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .info-value {
+            color: #fff;
+            flex: 1;
+            word-break: break-word;
+            line-height: 1.5;
+            font-weight: 500;
+        }
+
+        .location-text {
+            color: #00d4ff;
+            font-weight: 600;
+        }
+
+        .time-text {
+            color: #a0a8c0;
+            font-weight: 500;
+        }
+
+        /* Fullscreen Modal */
+        .fullscreen {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            animation: fadeIn 0.3s ease-out;
+            backdrop-filter: blur(5px);
+        }
+
+        .fullscreen.active {
+            display: flex;
+        }
+
+        .fullscreen-content {
+            position: relative;
+            max-width: 90%;
+            max-height: 90%;
+        }
+
+        .fullscreen img {
+            width: 100%;
+            height: 100%;
+            border-radius: 8px;
+            box-shadow: 0 20px 60px rgba(0, 212, 255, 0.3);
+        }
+
+        .close-btn {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            background: #00d4ff;
+            border: none;
+            color: #000;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 24px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .close-btn:hover {
+            background: #fff;
+            transform: rotate(90deg);
+        }
+
+        /* Notification */
+        .notification {
+            display: none;
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(10, 15, 30, 0.95);
+            color: #ff3333;
+            padding: 16px 24px;
+            border-radius: 4px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
+            z-index: 999;
+            animation: slideInRight 0.4s ease-out;
+            border-left: 4px solid #ff3333;
+            max-width: 400px;
+            font-family: 'Share Tech Mono', monospace;
+            border: 1px solid rgba(255, 51, 51, 0.3);
+            border-left: 4px solid #ff3333;
+        }
+
+        .notification.show {
+            display: block;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 100px 20px;
+            color: #666;
+            grid-column: 1 / -1;
+        }
+
+        .empty-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            opacity: 0.3;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .empty-text {
+            font-size: 20px;
+            color: #8a92ac;
+            margin-bottom: 10px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .empty-subtext {
+            font-size: 14px;
+            color: #6a72a0;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+        }
+
+        /* Breakdown Stats Section */
+        .breakdown-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .breakdown-panel {
+            background: rgba(13, 21, 41, 0.6);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .breakdown-header {
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #00d4ff;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .breakdown-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .breakdown-card {
+            padding: 20px;
+            border-radius: 8px;
+            background: rgba(22, 33, 62, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .breakdown-card:hover {
+            border-color: rgba(0, 212, 255, 0.3);
+            background: rgba(31, 46, 85, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .breakdown-card-title {
+            font-size: 12px;
+            color: #8a92ac;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .breakdown-card-value {
+            font-size: 32px;
+            font-weight: 800;
+            color: #4a8bff;
+            line-height: 1;
+            margin-bottom: 5px;
+        }
+
+        .breakdown-card-subtitle {
+            font-size: 10px;
+            color: #6a72a0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(10, 15, 30, 0.95);
+            border-top: 1px solid rgba(0, 212, 255, 0.3);
+            padding: 40px 20px;
+            text-align: center;
+            margin-top: 60px;
+            color: #8a92ac;
+            font-size: 13px;
+            box-shadow: 0 -4px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-text {
+            margin-bottom: 10px;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: #00d4ff;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            font-size: 13px;
+            letter-spacing: 0.5px;
+        }
+
+        .footer-links a:hover {
+            color: #7b2ff7;
+            text-shadow: 0 0 10px rgba(0, 212, 255, 0.3);
+        }
+
+        /* Animations */
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 28px;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+                gap: 15px;
+            }
+
+            .stats-container {
+                gap: 10px;
+            }
+
+            .filter-section {
+                flex-direction: column;
+            }
+
+            .filter-input, .filter-btn {
+                width: 100%;
+            }
+        }
+
+        /* Scrollbar Styling */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0f0f0f;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #00d4ff;
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #7b2ff7;
+        }
+    </style>
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            let loadedImageIds = [];
+            let allImages = [];
+            let userLocation = {
+                lat: null,
+                lng: null,
+                address: 'Getting location...'
+            };
+            let lastGeocodingTime = 0;
+            const GEOCODING_THROTTLE = 5000;
+
+            // Get User Location using Geolocation API
+            function getUserLocation() {
+                if ('geolocation' in navigator) {
+                    navigator.geolocation.watchPosition(
+                        function(position) {
+                            userLocation.lat = position.coords.latitude;
+                            userLocation.lng = position.coords.longitude;
+                            console.log('Live Location:', userLocation.lat, userLocation.lng);
+                        },
+                        function(error) {
+                            console.warn('Geolocation error:', error);
+                        },
+                        {
+                            enableHighAccuracy: true,
+                            maximumAge: 0,
+                            timeout: 5000
+                        }
+                    );
+                }
+            }
+
+            // Get weapon color based on type
+            function getWeaponColor(weaponClass) {
+                const weaponColors = {
+                    'Grenade': 'weapon-grenade',
+                    'Knife': 'weapon-knife',
+                    'Pistol': 'weapon-pistol',
+                    'Rifle': 'weapon-rifle',
+                    'Shotgun': 'weapon-shotgun',
+                    'Unknown': 'weapon-unknown'
+                };
+                return weaponColors[weaponClass] || 'weapon-unknown';
+            }
+
+            function updateImageList() {
+                $.ajax({
+                    url: '/image-list/',
+                    method: 'GET',
+                    dataType: 'json',
+                    success: function (data) {
+                        var images = data.images || [];
+                        allImages = images;
+                        var gallery = $('#gallery-grid');
+                        
+                        // Update stats
+                        let weaponCount = images.length;
+                        $('#detection-count').text(weaponCount);
+
+                        // Count by weapon type and location
+                        let weaponStats = {};
+                        let locationStats = {};
+                        
+                        images.forEach(img => {
+                            // Weapon breakdown
+                            let weapon = img.weapon_class || 'Unknown';
+                            weaponStats[weapon] = (weaponStats[weapon] || 0) + 1;
+                            
+                            // Location breakdown processing
+                            let addressStr = img.address || "Unknown Location";
+                            let locationStr = addressStr;
+                            
+                            // Parse timestamp if it exists at the end of address string
+                            let addressParts = addressStr.split(' ');
+                            let locationPart = [];
+                            let foundDate = false;
+                            
+                            for (let i = 0; i < addressParts.length; i++) {
+                                if (!foundDate && /^\d{4}-\d{2}-\d{2}$/.test(addressParts[i])) {
+                                    foundDate = true;
+                                } else if (!foundDate) {
+                                    locationPart.push(addressParts[i]);
+                                }
+                            }
+                            
+                            locationStr = locationPart.join(' ').trim() || addressStr;
+                            
+                            // Fallback exactly to screenshot strings if needed
+                            if (!locationStr || locationStr === 'Location Unknown' || locationStr === 'Unknown') {
+                                locationStr = 'LOCATION UNKNOWN';
+                            } else {
+                                locationStr = locationStr.toUpperCase();
+                            }
+                            
+                            locationStats[locationStr] = (locationStats[locationStr] || 0) + 1;
+                        });
+
+                        // Update Location Stats UI
+                        let locStatsHtml = '';
+                        for (let loc in locationStats) {
+                            locStatsHtml += `
+                                <div class="breakdown-card">
+                                    <div class="breakdown-card-title">${loc}</div>
+                                    <div class="breakdown-card-value">${locationStats[loc]}</div>
+                                    <div class="breakdown-card-subtitle">DETECTIONS</div>
+                                </div>
+                            `;
+                        }
+                        $('#location-stats-container').html(locStatsHtml);
+
+                        // Update Weapon Stats UI
+                        let wepStatsHtml = '';
+                        // Sort weapon stats specifically to match screenshot order (Unknown, Rifle, Pistol) or just render all
+                        for (let weapon in weaponStats) {
+                            wepStatsHtml += `
+                                <div class="breakdown-card">
+                                    <div class="breakdown-card-title">${weapon.toUpperCase()}</div>
+                                    <div class="breakdown-card-value">${weaponStats[weapon]}</div>
+                                </div>
+                            `;
+                        }
+                        $('#weapon-stats-container').html(wepStatsHtml);
+
+                        // Identify new images
+                        var newImages = images.filter(function (image) {
+                            return !loadedImageIds.includes(image.id);
+                        });
+
+                        if (newImages.length > 0) {
+                            // Web Audio API beep
+                            try {
+                                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                                const oscillator = audioContext.createOscillator();
+                                const gainNode = audioContext.createGain();
+                                oscillator.connect(gainNode);
+                                gainNode.connect(audioContext.destination);
+                                oscillator.frequency.value = 800;
+                                oscillator.type = 'sine';
+                                gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+                                gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
+                                oscillator.start(audioContext.currentTime);
+                                oscillator.stop(audioContext.currentTime + 0.5);
+                            } catch (e) {
+                                console.log('Audio not available');
+                            }
+                        }
+
+                        // Add new images to the top
+                        newImages.forEach(function (image) {
+                            let location = '';
+                            let timeStr = '';
+                            
+                            const addressParts = image.address.split(' ');
+                            let locationPart = [];
+                            let datetimePart = [];
+                            let foundDate = false;
+                            
+                            for (let i = 0; i < addressParts.length; i++) {
+                                if (!foundDate && /^\d{4}-\d{2}-\d{2}$/.test(addressParts[i])) {
+                                    foundDate = true;
+                                    datetimePart.push(addressParts[i]);
+                                } else if (foundDate) {
+                                    datetimePart.push(addressParts[i]);
+                                } else {
+                                    locationPart.push(addressParts[i]);
+                                }
+                            }
+                            
+                            location = locationPart.join(' ').trim() || image.address;
+                            
+                            if (datetimePart.length > 0) {
+                                const dateTimeString = datetimePart.join(' ');
+                                try {
+                                    const date = new Date(dateTimeString);
+                                    timeStr = date.toLocaleString('en-IN', {
+                                        year: 'numeric',
+                                        month: '2-digit',
+                                        day: '2-digit',
+                                        hour: '2-digit',
+                                        minute: '2-digit',
+                                        second: '2-digit',
+                                        hour12: true
+                                    });
+                                } catch (e) {
+                                    timeStr = dateTimeString;
+                                }
+                            } else {
+                                try {
+                                    const date = new Date(image.updated_at);
+                                    timeStr = date.toLocaleString('en-IN', {
+                                        year: 'numeric',
+                                        month: '2-digit',
+                                        day: '2-digit',
+                                        hour: '2-digit',
+                                        minute: '2-digit',
+                                        second: '2-digit',
+                                        hour12: true
+                                    });
+                                } catch (e) {
+                                    timeStr = image.updated_at;
+                                }
+                            }
+                            
+                            let weaponClass = image.weapon_class || 'Unknown';
+                            let colorClass = getWeaponColor(weaponClass);
+                            
+                            var card = `
+                                <div class="image-card" data-id="${image.id}">
+                                    <div class="card-header">
+                                        <div class="weapon-badge ${colorClass}">${weaponClass}</div>
+                                        <div class="detection-id">#${image.id}</div>
+                                    </div>
+                                    <div class="image-container">
+                                        <img class="zoom-img" src="${image.image}" alt="Detection" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22320%22 height=%22260%22%3E%3Crect fill=%22%23333%22 width=%22320%22 height=%22260%22/%3E%3Ctext fill=%22%236b7280%22 font-size=%2216%22 dy=%222.5em%22 text-anchor=%22middle%22 x=%22160%22 y=%22130%22%3EImage Not Found%3C/text%3E%3C/svg%3E'">
+                                        <div class="image-overlay">
+                                            <div class="zoom-icon">🔍</div>
+                                        </div>
+                                    </div>
+                                    <div class="image-info">
+                                        <div class="info-row">
+                                            <span class="info-label">📍 Location</span>
+                                            <span class="info-value location-text">${location}</span>
+                                        </div>
+                                        <div class="info-row">
+                                            <span class="info-label">⏰ Time</span>
+                                            <span class="info-value time-text">${timeStr}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            `;
+                            gallery.prepend(card);
+                            loadedImageIds.push(image.id);
+
+                            showNotification('⚠️ <strong>ALERT: ' + weaponClass.toUpperCase() + '</strong> DETECTED IN SECTOR:<br><span style="font-size:11px; opacity:0.8">' + location + '</span>');
+                        });
+
+                        $('.zoom-img').off('click').on('click', function () {
+                            var imgSrc = $(this).attr('src');
+                            $('#fullscreen-img').attr('src', imgSrc);
+                            $('.fullscreen').addClass('active');
+                        });
+
+                        if (images.length === 0) {
+                            if (gallery.find('.empty-state').length === 0) {
+                                gallery.html(`
+                                    <div class="empty-state">
+                                        <div class="empty-icon">📷</div>
+                                        <div class="empty-text">No detections yet</div>
+                                        <div class="empty-subtext">Waiting for real-time weapon detections...</div>
+                                    </div>
+                                `);
+                            }
+                        } else {
+                            gallery.find('.empty-state').remove();
+                        }
+                    },
+                    error: function () {
+                        console.error('Error fetching images');
+                    }
+                });
+            }
+
+            function showNotification(message) {
+                var notification = $('.notification');
+                notification.html(message).addClass('show');
+                setTimeout(function () {
+                    notification.removeClass('show');
+                }, 4000);
+            }
+
+            $('.fullscreen').on('click', function (e) {
+                if ($(e.target).is('.fullscreen')) {
+                    $(this).removeClass('active');
+                }
+            });
+
+            $('.close-btn').on('click', function () {
+                $('.fullscreen').removeClass('active');
+            });
+
+            getUserLocation();
+            updateImageList();
+            setInterval(updateImageList, 2000);
+        });
+    </script>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1><span></span> WEAPON DETECTION SYSTEM</h1>
+            <p class="header-subtitle">Real-Time Surveillance & Threat Analysis Platform</p>
+            <div class="stats-container">
+                <div class="stat-box">
+                    <div class="stat-number" id="detection-count">0</div>
+                    <div class="stat-label">Total Detections</div>
+                    <div class="stat-description">Real-time tracking</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number" style="display:flex; justify-content:center; align-items:center;">
+                        <span class="status-dot"></span> ACTIVE
+                    </div>
+                    <div class="stat-label">System Status</div>
+                    <div class="stat-description">Continuously monitoring</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">YOLOv8</div>
+                    <div class="stat-label">Detection Core</div>
+                    <div class="stat-description">AI Vision Engine</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">LIVE</div>
+                    <div class="stat-label">Data Stream</div>
+                    <div class="stat-description">Capturing frames</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="gallery-grid" id="gallery-grid">
+            <div class="empty-state">
+                <div class="empty-icon">📷</div>
+                <div class="empty-text">No detections yet</div>
+                <div class="empty-subtext">Waiting for real-time weapon detections...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Fullscreen Modal -->
+    <div class="fullscreen">
+        <div class="fullscreen-content">
+            <button class="close-btn">✕</button>
+            <img id="fullscreen-img" src="" alt="Full-Screen Image">
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification"></div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-text" style="font-family: 'Share Tech Mono', monospace; font-size: 16px; color: #00d4ff;">
+                SECURE-CORE V2.1 • ADVANCED THREAT INTELLIGENCE
+            </div>
+            <div class="footer-text" style="opacity: 0.8;">
+                Real-Time Surveillance & Automated Perimeter Defense System
+            </div>
+            <div class="footer-links">
+                <a href="#">[ ARCHIVE ]</a>
+                <a href="#">[ ANALYTICS ]</a>
+                <a href="#">[ SYSTEM LOGS ]</a>
+                <a href="#">[ ADMIN PANEL ]</a>
+            </div>
+            <div class="footer-text" style="margin-top: 25px; opacity: 0.5; font-size: 11px;">
+                ENGINE: YOLOV8 NEURAL NETWORK | LAST SYSTEM PING: <span id="update-time">JUST NOW</span> | SECURE CONNECTION ESTABLISHED
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
